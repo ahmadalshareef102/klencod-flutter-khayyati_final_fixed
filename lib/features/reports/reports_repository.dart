@@ -266,7 +266,7 @@ class ReportsRepository {
 
   Future<ReportTable> _workers(ReportRequest r) async {
     final shop = r.shopId == null ? '' : ' AND u.shop_id = ?';
-    final delivered =
+    const delivered =
         "o.status = 'delivered' AND o.id IN (SELECT h.order_id FROM order_status_history h "
         "WHERE h.new_status = 'delivered' AND h.changed_at >= ? AND h.changed_at < ?)";
     final f = Variable.withDateTime(r.from);
