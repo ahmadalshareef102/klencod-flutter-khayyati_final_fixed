@@ -67,7 +67,7 @@ void main() {
     plainWorker = (await auth.createWorker(
             actorId: admin,
             fullName: 'عامل',
-            username: 'w1',
+            username: 'worker1',
             password: 'workerpass1',
             shopId: menShop,
             canCreateOrders: false))

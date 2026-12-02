@@ -116,7 +116,7 @@ void main() {
     final worker = (await AuthRepository(db, hasher: PasswordHasher(iterations: 1000)).createWorker(
             actorId: admin,
             fullName: 'عامل',
-            username: 'w1',
+            username: 'worker1',
             password: 'workerpass1',
             shopId: 1))
         .id;
