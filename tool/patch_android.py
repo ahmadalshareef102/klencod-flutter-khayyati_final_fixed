@@ -62,4 +62,40 @@ elif groovy.exists():
     groovy.write_text(g, encoding='utf-8')
 else:
     sys.exit('app/build.gradle(.kts) not found')
+# رفع compileSdk لكل الإضافات إلى 36 (مطلوب من flutter_plugin_android_lifecycle)
+root_kts = pathlib.Path('android/build.gradle.kts')
+root_groovy = pathlib.Path('android/build.gradle')
+MARK = 'forceCompileSdk36'
+if root_kts.exists():
+    r = root_kts.read_text(encoding='utf-8')
+    if MARK not in r:
+        block = (
+            '// forceCompileSdk36\n'
+            'subprojects {\n'
+            '    afterEvaluate {\n'
+            '        if (project.extensions.findByName("android") != null) {\n'
+            '            project.extensions.configure<com.android.build.gradle.BaseExtension>("android") {\n'
+            '                compileSdkVersion(36)\n'
+            '            }\n'
+            '        }\n'
+            '    }\n'
+            '}\n\n')
+        i = r.find('subprojects {')
+        r = (r[:i] + block + r[i:]) if i != -1 else (r + '\n' + block)
+        root_kts.write_text(r, encoding='utf-8')
+elif root_groovy.exists():
+    r = root_groovy.read_text(encoding='utf-8')
+    if MARK not in r:
+        block = (
+            '// forceCompileSdk36\n'
+            'subprojects {\n'
+            '    afterEvaluate { p ->\n'
+            '        if (p.hasProperty("android")) {\n'
+            '            p.android.compileSdkVersion 36\n'
+            '        }\n'
+            '    }\n'
+            '}\n\n')
+        i = r.find('subprojects {')
+        r = (r[:i] + block + r[i:]) if i != -1 else (r + '\n' + block)
+        root_groovy.write_text(r, encoding='utf-8')
 print('Android project patched')
